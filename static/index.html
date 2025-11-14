@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Target Speaker Diarization</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <h1>🎙️ Target Speaker Diarization</h1>
+      <p>Upload a mixture and target sample to isolate & transcribe the target speaker in real time.</p>
+    </header>
+
+    <section class="card upload-card">
+      <h2>1️⃣ Upload Audio</h2>
+      <form id="upload-form">
+        <div class="file-row">
+          <label>Mixture Audio (.wav):
+            <input type="file" id="mixture" name="mixture_file" accept="audio/*" required />
+          </label>
+          <label>Target Speaker Sample (.wav):
+            <input type="file" id="target" name="target_file" accept="audio/*" required />
+          </label>
+        </div>
+        <button type="submit" id="submit-btn">Run Diarization</button>
+      </form>
+
+      <div id="status" class="status hidden">
+        <div class="spinner"></div>
+        <span id="status-text">Processing audio…</span>
+      </div>
+    </section>
+
+    <section class="card results-card hidden" id="results-card">
+      <h2>2️⃣ Results</h2>
+
+      <div class="target-audio">
+        <h3>🎯 Extracted Target Speaker</h3>
+        <audio id="target-audio-player" controls></audio>
+      </div>
+
+      <div class="timeline-container">
+        <h3>🕒 Speaker Timeline</h3>
+        <div id="timeline" class="timeline"></div>
+      </div>
+
+      <div class="segments-list">
+        <h3>📜 Segments</h3>
+        <div id="segments"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Built for your comfort ⚡</span>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
